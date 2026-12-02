@@ -1,10 +1,11 @@
 html{
     scroll-behavior:smooth;
-    min-width: 100vh;
-    min-height: 100vh;
-    padding-left: 5rem;
-    padding-right: 5rem;
+    min-width: 0;
+    min-height: 100%;
+    padding-left: clamp(0.5rem, 4vw, 2.5rem);
+    padding-right: clamp(0.5rem, 4vw, 2.5rem);
     box-sizing: border-box;
+    font-size: clamp(16px, calc(15px + 0.35vw), 18px);
 }
 
 #enlace{
@@ -719,4 +720,228 @@ Ancho de cada foto = 100% ÷ número de fotos
 
 .fotosEjemplo{
     filter:brightness(105%) saturate(110%);
+}
+
+/* Ajustes globales para evitar desbordamientos y conservar texto legible. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+img,
+iframe {
+    max-width: 100%;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+h3 {
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+}
+
+nav {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.letra-encabezado {
+    font-size: 1rem;
+}
+
+.caja-sobre-nosotros {
+    justify-content: center;
+}
+
+.texto-sobre-nosotros {
+    width: min(100%, 70rem);
+}
+
+.seccion-platos {
+    padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.items > div {
+    min-width: 0;
+}
+
+.comidas img {
+    width: min(65%, 240px);
+}
+
+.desc-especialidades,
+.parrafo-intro,
+.presentacion-especialidades {
+    font-size: 1.15rem;
+}
+
+.parrafo-contacto {
+    font-size: 1.15rem;
+}
+
+.comidas:hover,
+.fotos-desc:hover {
+    transform: scale(1.03);
+}
+
+.grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.grid-item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.info-contacto {
+    gap: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.info-contacto > div {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.mapa-bar {
+    width: min(100%, 600px);
+}
+
+.mapa-bar iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+}
+
+.tabla-horario {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.container-carroussel {
+    width: min(100%, 1100px);
+}
+
+.carroussel {
+    width: 100%;
+}
+
+.carroussel img {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(220px, 55vw, 500px);
+    border-radius: 50%;
+}
+
+.modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-contenido {
+    width: min(100%, 400px);
+    margin: 0;
+    padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.modal-contenido p {
+    font-size: 1.15rem;
+}
+
+.boton-texto-arriba {
+    font-size: 1rem;
+}
+
+@media screen and (max-width: 600px) {
+    .letra-encabezado {
+        padding: 0.5rem 0;
+    }
+
+    .seccion-platos {
+        padding: 1.25rem 0.75rem;
+    }
+
+    .comidas img {
+        width: min(70%, 240px);
+    }
+
+    .info-contacto {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .info-contacto > div {
+        flex-basis: auto;
+        width: 100%;
+    }
+}
+
+.whatsapp-flotante {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 999px;
+    background-color: #25d366;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-flotante:hover {
+    background-color: #1ebe5d;
+    color: white;
+    transform: scale(1.05);
+}
+
+.whatsapp-flotante:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+html {
+    padding-inline: clamp(1rem, 5vw, 4rem);
+}
+
+body {
+    max-width: 90rem;
+    margin-inline: auto;
 }
