@@ -325,30 +325,33 @@ margin: auto;
 }
 /* Podrías manipular cada item individualmente si le das una clase (video Yoelvis Mulen - Galería de imágenes, minuto 10:00) */
 
-.boton-arriba{
-    background-color: black;
-    display: flex;
-    justify-content: right;
-    margin-bottom: 1rem;
-    
-}
-
 .boton-texto-arriba{
-    padding: 15px 30px;
+    position: fixed;
+    left: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.85rem 1.1rem;
     font-size: 1em;
-    background-color: white; /* opcional */
-    border: 2px solid black; /* opcional */
+    background-color: #0056b3;
+    border: none;
+    border-radius: 999px;
     cursor: pointer;
-}
-
-.boton-texto-arriba a{
-    color: black;
-}
-
-.boton-texto-arriba:hover{
-    transition:0.2s;
-    transform: scale(1.5);
+    font-weight: 700;
     text-decoration: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.boton-texto-arriba:hover {
+    background-color: #004494;
+    transform: scale(1.05);
+}
+
+.boton-texto-arriba:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
 }
 
 /* ============================================
@@ -913,6 +916,12 @@ nav {
     .info-contacto > div {
         flex-basis: auto;
         width: 100%;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .boton-texto-arriba {
+        bottom: 5rem;
     }
 }
 
