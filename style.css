@@ -8,7 +8,7 @@ html{
     font-size: clamp(16px, calc(15px + 0.35vw), 18px);
 }
 
-#enlace{
+.enlace-pedido{
 color: blue;
 }
 
@@ -16,7 +16,7 @@ p{
     margin: 1rem;
     color: black;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 1.5em;
+    font-size: 2.5em;
 }
 
 h1{
@@ -94,7 +94,7 @@ h1{
 }
 
 h2{
-    color: black;
+    color: rgb(0, 0, 0);
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     text-align: center;
 }
@@ -112,8 +112,10 @@ a{
 El nav es lo que va dentro del header. Es decir, las letras, el color, la disposición... Todo lo que ves aquí abajo.*/
 
 .caja-header{
-    background-color: black;
+    background-color: rgb(0, 0, 0);
     color: black;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 nav{
    display: flex;
@@ -323,16 +325,11 @@ margin: auto;
 }
 /* Podrías manipular cada item individualmente si le das una clase (video Yoelvis Mulen - Galería de imágenes, minuto 10:00) */
 
-.footer{
-    background-color: lightcyan;
-    height: 100%;
-}
-
-
 .boton-arriba{
     background-color: black;
     display: flex;
     justify-content: right;
+    margin-bottom: 1rem;
     
 }
 
@@ -367,7 +364,7 @@ margin: auto;
         padding-right: 3rem;
     }
 
-    #enlace{
+    .enlace-pedido{
 color: blue;
 }
     
@@ -404,7 +401,7 @@ color: blue;
         padding-right: 2rem;
     }
 
-    #enlace{
+    .enlace-pedido{
 color: blue;
 }
     
@@ -497,7 +494,7 @@ color: blue;
         padding-right: 1rem;
     }
 
-    #enlace{
+    .enlace-pedido{
 color: blue;
 }
     
@@ -616,7 +613,7 @@ color: blue;
         padding-right: 0.5rem;
     }
 
-    #enlace{
+    .enlace-pedido{
 color: blue;
 }
     
@@ -688,19 +685,14 @@ color: blue;
 }
 
 .carroussel img {
-    width: 80%;
-    height: 500px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
     margin: 0 auto;
     flex: 0 0 100%;
-    object-fit:contain;    /* o el alto que quieras */
-    border-radius: 25%;
-    filter:brightness(105%) saturate(110%);
+    object-fit: cover;
     display:block;
 }
-/* Esto de los porcentajes relativos es una mierda así que aquí tienes una regla para saber cuánto mide cada foto según el número de fotos que tenga tu div contenedor de imagenes: 
-
-Ancho de cada foto = 100% ÷ número de fotos 
-*/
 
 
 .flecha-izquierda,
@@ -829,6 +821,7 @@ nav {
 .info-contacto {
     gap: 1.5rem;
     padding: clamp(1rem, 3vw, 2rem);
+    margin-bottom: 1rem;
 }
 
 .info-contacto > div {
@@ -849,11 +842,21 @@ nav {
 }
 
 .tabla-horario {
-    display: block;
+    width: 100%;
     max-width: 100%;
-    overflow-x: auto;
-    white-space: nowrap;
-    font-size: 0.9rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+    padding: 0.25rem;
+    margin: 1rem 0;
+    white-space: normal;
+    font-size: clamp(0.45rem, 2.4vw, 0.9rem);
+    line-height: 1.2;
+}
+
+.tabla-horario th,
+.tabla-horario td {
+    padding: 0.25rem 0.1rem;
+    overflow-wrap: anywhere;
 }
 
 .container-carroussel {
@@ -862,13 +865,6 @@ nav {
 
 .carroussel {
     width: 100%;
-}
-
-.carroussel img {
-    width: 100%;
-    max-width: 100%;
-    height: clamp(220px, 55vw, 500px);
-    border-radius: 50%;
 }
 
 .modal-contenido {

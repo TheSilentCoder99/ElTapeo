@@ -15,7 +15,7 @@
         <div class="caja-header" id="arriba">
     <header>
         <nav>
-        <a href="#nosotros" class="letra-encabezado" class="secciones">Nosotros</a>
+        <a href="#nosotros" class="letra-encabezado">Nosotros</a>
         <a href="#especialidades" class="letra-encabezado">Especialidades</a>
         <a href="#galeria"class="letra-encabezado">Galería</a>
         <a href="#contacto" class="letra-encabezado">Contacto</a>
@@ -37,16 +37,16 @@
   <div id="avisoUber" class="modal">
     <div class="modal-contenido">
       <span class="cerrar" onclick="cerrarUber()">&times;</span>
-      <p>¡También estamos en UberEats 🛵🛍️!</p>
-      <a href="https://www.ubereats.com/es/store/el-tapeo-latino/Wki6aGVrWz2rdpZY5EHIWw?diningMode=DELIVERY&sc=SEARCH_SUGGESTION" target="_blank" rel="noopener noreferrer" id="enlace"><p>¡Pulsa aquí para hacer tu primer pedido!👍🏾</p></a>
+      <p>¡Ya puedes encontrarnos en la app de UberEats 🛵🛍️!</p>
+      <a href="https://www.ubereats.com/es/store/el-tapeo-latino/Wki6aGVrWz2rdpZY5EHIWw?diningMode=DELIVERY&sc=SEARCH_SUGGESTION" target="_blank" rel="noopener noreferrer" class="enlace-pedido"><p>¡Pulsa aquí para hacer tu primer pedido!👍🏾</p></a>
     </div>
   </div>
 
   <div id="avisoModal" class="modal">
     <div class="modal-contenido">
       <span class="cerrar" onclick="cerrarModal()">&times;</span>
-      <p>¡Ya puedes encontrarnos en la app de Glovo 🛵🛍️!</p>
-      <a href="https://glovoapp.com/es/es/almeria/stores/cafe-bar-el-tapeo-almeria" target="_blank" rel="noopener noreferrer" id="enlace"><p>¡Pulsa aquí para hacer tu primer pedido!👍🏾</p></a>
+      <p>¡También estamos en Glovo 🛵🛍️!</p>
+      <a href="https://glovoapp.com/es/es/almeria/stores/cafe-bar-el-tapeo-almeria" target="_blank" rel="noopener noreferrer" class="enlace-pedido"><p>¡Pulsa aquí para hacer tu primer pedido!👍🏾</p></a>
     </div>
   </div>
 </div>
@@ -105,76 +105,39 @@
          <h3 id="galeria">Galería</h3>
 
         <div class="carroussel">
-
-            <!-- Aquí dentro van las fotos -->
-
-            <img src="Multimedia\carnealaplanchaAguacate.webp" alt="" class="foto">
-            
-            <img src="Multimedia\SalmonConPimientosRojos.jpg" alt="" class="foto">
-            
-            <img src="Multimedia\salchipapasEltapeo.jpg" alt="" class="foto" >
-            
-            <img src="Multimedia\purepatatascarneyhuevo.jpg" alt=""  class="foto">
-            
-            <img src="Multimedia\PuréPatatasCarneAlaPlancha.jpg" alt=""  class="foto">
-            
-            <img src="Multimedia\platoarroz-chicharron.jpg" alt=""  class="foto">
-            
-            <img src="Multimedia\platano-maduroConQueso.jpg" alt=""  class="foto">
-            
-            <img src="Multimedia\PicadadeCarne-PatatasyPatacones.jpg" alt=""  class="foto">
-
-            <img src="Multimedia\perritodelicioso.jpg" alt="" class="foto" >
-
-            <img src="Multimedia\PataconesConQuesoDominicano.jpg" alt=""  class="foto">
-
-            <img src="Multimedia\pataconesconCarne.jpg" alt=""  class="foto">
-
-              <img src="picapollo.jpg" alt=""  class="foto">
-
-            <img src="Multimedia\mesaParaComer.jpg" alt=""  class="foto">
-
-            <img src="Multimedia\sopa-sancocho.jpg" alt=""  class="foto">
-
-            <img src="Multimedia\mangu-salami.jpg" alt="" class="foto" >
-
-            <img src="Multimedia\mangu-cebolla.jpg" alt="" class="foto" >
-
-            <img src="Multimedia\salonBar.webp" alt="" class="foto">
-
-             <img src="Menú El Tapeo.png" alt=""  class="foto">
-
-              <img src="pasillo_mesas.jpg" alt=""  class="foto">
-
-               <img src="salón.jpg" alt=""  class="foto">
-
-               <img src="Multimedia\arrozCarneGuisada.jpg" alt=""  class="foto">
-
-               <img src="picadas.jpg" alt="" class="foto">
-
-               <img src="carne guisada.jpg" alt="" class="foto">
-
-               <img src="Multimedia\empanadas-salsa.jpg" alt="" class="foto" >
-
-               <img src="Multimedia\empanadas.jpg" alt=""  class="foto">
-
-               <img src="Multimedia\arrozCarneGuisada.jpg" alt=""  class="foto">
-
-               <img src="Multimedia\bebidas2.webp" alt=""  class="foto">
-
-               <img src="Multimedia\bebidas.webp" alt="" class="foto">
-
-               <img src="detalle.jpg" alt="">
+            <img src="Multimedia/carrusel/carnealaplanchaaguacate-sm.webp" srcset="Multimedia/carrusel/carnealaplanchaaguacate-sm.webp 480w, Multimedia/carrusel/carnealaplanchaaguacate-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Carne a la plancha con aguacate" class="foto">
+            <img src="Multimedia/carrusel/salmonconpimientosrojos-sm.webp" srcset="Multimedia/carrusel/salmonconpimientosrojos-sm.webp 480w, Multimedia/carrusel/salmonconpimientosrojos-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Salmón con pimientos rojos" class="foto">
+            <img src="Multimedia/carrusel/salchipapaseltapeo-sm.webp" srcset="Multimedia/carrusel/salchipapaseltapeo-sm.webp 480w, Multimedia/carrusel/salchipapaseltapeo-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Salchipapas de El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/purepatatascarnealaplancha-sm.webp" srcset="Multimedia/carrusel/purepatatascarnealaplancha-sm.webp 480w, Multimedia/carrusel/purepatatascarnealaplancha-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Puré de patatas con carne a la plancha" class="foto">
+            <img src="Multimedia/carrusel/purepatatascarneyhuevo-sm.webp" srcset="Multimedia/carrusel/purepatatascarneyhuevo-sm.webp 480w, Multimedia/carrusel/purepatatascarneyhuevo-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Puré de patatas con carne y huevo" class="foto">
+            <img src="Multimedia/carrusel/platoarroz-chicharron-sm.webp" srcset="Multimedia/carrusel/platoarroz-chicharron-sm.webp 480w, Multimedia/carrusel/platoarroz-chicharron-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Arroz con chicharrón" class="foto">
+            <img src="Multimedia/carrusel/platano-maduroconqueso-sm.webp" srcset="Multimedia/carrusel/platano-maduroconqueso-sm.webp 480w, Multimedia/carrusel/platano-maduroconqueso-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Plátano maduro con queso" class="foto">
+            <img src="Multimedia/carrusel/picadadecarne-patatasypatacones-sm.webp" srcset="Multimedia/carrusel/picadadecarne-patatasypatacones-sm.webp 480w, Multimedia/carrusel/picadadecarne-patatasypatacones-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Picada de carne con patatas y patacones" class="foto">
+            <img src="Multimedia/carrusel/perritodelicioso-sm.webp" srcset="Multimedia/carrusel/perritodelicioso-sm.webp 480w, Multimedia/carrusel/perritodelicioso-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Perrito caliente de El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/pataconesconquesodominicano-sm.webp" srcset="Multimedia/carrusel/pataconesconquesodominicano-sm.webp 480w, Multimedia/carrusel/pataconesconquesodominicano-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Patacones con queso" class="foto">
+            <img src="Multimedia/carrusel/pataconesconcarne-sm.webp" srcset="Multimedia/carrusel/pataconesconcarne-sm.webp 480w, Multimedia/carrusel/pataconesconcarne-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Patacones con carne" class="foto">
+            <img src="Multimedia/carrusel/arroz-pescado-sm.webp" srcset="Multimedia/carrusel/arroz-pescado-sm.webp 480w, Multimedia/carrusel/arroz-pescado-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Arroz con pescado" class="foto">
+            <img src="Multimedia/carrusel/arrozcarneguisada-sm.webp" srcset="Multimedia/carrusel/arrozcarneguisada-sm.webp 480w, Multimedia/carrusel/arrozcarneguisada-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Arroz con carne guisada" class="foto">
+            <img src="Multimedia/carrusel/mangu-salami-sm.webp" srcset="Multimedia/carrusel/mangu-salami-sm.webp 480w, Multimedia/carrusel/mangu-salami-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Mangú con salami" class="foto">
+            <img src="Multimedia/carrusel/mangu-cebolla-sm.webp" srcset="Multimedia/carrusel/mangu-cebolla-sm.webp 480w, Multimedia/carrusel/mangu-cebolla-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Mangú con cebolla" class="foto">
+            <img src="Multimedia/carrusel/sopa-sancocho-sm.webp" srcset="Multimedia/carrusel/sopa-sancocho-sm.webp 480w, Multimedia/carrusel/sopa-sancocho-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Sancocho dominicano" class="foto">
+            <img src="Multimedia/carrusel/empanadas-salsa-sm.webp" srcset="Multimedia/carrusel/empanadas-salsa-sm.webp 480w, Multimedia/carrusel/empanadas-salsa-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Empanadas con salsa" class="foto">
+            <img src="Multimedia/carrusel/empanadas-sm.webp" srcset="Multimedia/carrusel/empanadas-sm.webp 480w, Multimedia/carrusel/empanadas-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Empanadas" class="foto">
+            <img src="Multimedia/carrusel/img-20250224-wa0008-sm.webp" srcset="Multimedia/carrusel/img-20250224-wa0008-sm.webp 480w, Multimedia/carrusel/img-20250224-wa0008-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Raciones de arroz, pollo frito y plátano maduro" class="foto">
+            <img src="Multimedia/carrusel/bebidas-sm.webp" srcset="Multimedia/carrusel/bebidas-sm.webp 480w, Multimedia/carrusel/bebidas-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Bebidas de El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/bebidas2-sm.webp" srcset="Multimedia/carrusel/bebidas2-sm.webp 480w, Multimedia/carrusel/bebidas2-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Más bebidas de El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/entradabar-sm.webp" srcset="Multimedia/carrusel/entradabar-sm.webp 480w, Multimedia/carrusel/entradabar-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Entrada del bar El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/mesaparacomer-sm.webp" srcset="Multimedia/carrusel/mesaparacomer-sm.webp 480w, Multimedia/carrusel/mesaparacomer-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Mesa para comer en El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/salonbar-sm.webp" srcset="Multimedia/carrusel/salonbar-sm.webp 480w, Multimedia/carrusel/salonbar-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Salón del bar El Tapeo" class="foto">
+            <img src="Multimedia/carrusel/billar-sm.webp" srcset="Multimedia/carrusel/billar-sm.webp 480w, Multimedia/carrusel/billar-lg.webp 800w" sizes="(max-width: 600px) 100vw, 800px" width="800" height="1000" alt="Mesa de billar y zona de mesas de El Tapeo" class="foto">
 
         </div>
 
-        <button class="flecha-izquierda">⬅️<button>
+        <button class="flecha-izquierda">⬅️</button>
         <button class="flecha-derecha">➡️</button>
 
     </div>
-
     <hr>
-<!-- Cuando quieras organizar los elementos de cierta forma, primero debes agruparlos todos en un div padre. Después, si son elementos diferentes como en este caso (info de contacto y un mapa), debemos meter cada grupo de elementos en subdivs hijos. Después debes aplicar estilos de disposición al div padre para que los div hijos "obedezcan" esa disposición. Lee el siguiente código: -->
 
     <div class="info-contacto">
 
@@ -192,18 +155,18 @@
     <h4 class="encabezado-contacto">Horarios 📅</h4>
 
    <table class="tabla-horario">
-
+        <thead>
+            <tr>
+                <th scope="col">Lunes</th>
+                <th scope="col">Martes</th>
+                <th scope="col">Miércoles</th>
+                <th scope="col">Jueves</th>
+                <th scope="col">Viernes</th>
+                <th scope="col">Sábado</th>
+                <th scope="col">Domingo</th>
+            </tr>
+        </thead>
         <tbody>
-            <thead>
-                <th>Lunes</th>
-                <th>Martes</th>
-                <th>Miércoles</th>
-                <th>Jueves</th>
-                <th>Viernes</th>
-                <th>Sábado</th>
-                <th>Domingo</th>
-            </thead>
-
             <tr>
                 <td>12:00 - 02:00 </td>
                 <td>12:00 - 02:00</td>
@@ -215,10 +178,7 @@
             </tr>
         </tbody>
 
-    
-
    </table>
-   <!-- Cambiar enlace a instagram nuevo -->
     <a href="Menú El Tapeo.png" target="_blank"><h4 class="encabezado-contacto" id="menu">Menú🍽️</h4></a>
     
     </div>
@@ -235,9 +195,6 @@
             <a href="#arriba"> <i>SUBIR 🆙</i></a>
         </button>
     </div>
-    <footer>
-        <p class="footer">Café Bar El Tapeo 2025 ©️</p>
-    </footer>
     <a class="whatsapp-flotante" href="https://wa.me/34602512799" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp al +34 602 51 27 99">
         <span aria-hidden="true">📱</span> WhatsApp
     </a>
