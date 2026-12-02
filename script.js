@@ -24,9 +24,25 @@
 
   derecha.addEventListener('click', () => MostrarFotos(index + 1));
 
+  // ventana modalglovo
   function cerrarModal() {
   const modal = document.getElementById('avisoModal');
   modal.style.display = 'none';
+  ocultarFondoModalSiEsNecesario();
+}
+
+// ventana modal uber eats
+  function cerrarUber() {
+  const modal = document.getElementById('avisoUber');
+  modal.style.display = 'none';
+  ocultarFondoModalSiEsNecesario();
+}
+
+function ocultarFondoModalSiEsNecesario() {
+  const modales = document.querySelectorAll('#avisosModales .modal');
+  if ([...modales].every(modal => modal.style.display === 'none')) {
+    document.getElementById('avisosModales').style.display = 'none';
+  }
 }
 
 
