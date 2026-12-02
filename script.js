@@ -24,6 +24,18 @@
 
   derecha.addEventListener('click', () => MostrarFotos(index + 1));
 
+  const botonSubir = document.querySelector('.boton-texto-arriba');
+
+  function actualizarVisibilidadBotonSubir() {
+    const haLlegadoAlFinal =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    botonSubir.classList.toggle('visible', haLlegadoAlFinal);
+  }
+
+  window.addEventListener('scroll', actualizarVisibilidadBotonSubir, { passive: true });
+  window.addEventListener('resize', actualizarVisibilidadBotonSubir);
+  actualizarVisibilidadBotonSubir();
+
   // ventana modalglovo
   function cerrarModal() {
   const modal = document.getElementById('avisoModal');

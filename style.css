@@ -341,7 +341,16 @@ margin: auto;
     font-weight: 700;
     text-decoration: none;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.boton-texto-arriba.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 .boton-texto-arriba:hover {
@@ -916,12 +925,6 @@ nav {
     .info-contacto > div {
         flex-basis: auto;
         width: 100%;
-    }
-}
-
-@media screen and (max-width: 400px) {
-    .boton-texto-arriba {
-        bottom: 5rem;
     }
 }
 
