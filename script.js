@@ -1,5 +1,6 @@
 const menuToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector("#site-nav");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (menuToggle && siteNav) {
     menuToggle.addEventListener("click", () => {
@@ -23,6 +24,14 @@ if (menuToggle && siteNav) {
 const backToTop = document.querySelector(".back-to-top");
 
 if (backToTop) {
+    backToTop.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+    });
+
     const updateBackToTop = () => {
         backToTop.classList.toggle("visible", window.scrollY > 500);
     };
@@ -68,7 +77,6 @@ if (lightbox instanceof HTMLDialogElement && lightboxImage && lightboxCaption &&
 }
 
 const revealElements = document.querySelectorAll(".reveal");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
