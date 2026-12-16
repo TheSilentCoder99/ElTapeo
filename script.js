@@ -1,60 +1,86 @@
+const menuToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector("#site-nav");
 
-  const carroussel = document.querySelector('.carroussel');
-  const fotos = document.querySelectorAll('.foto');
-  const izquierda = document.querySelector('.flecha-izquierda');
-  const derecha = document.querySelector('.flecha-derecha');
-  let index = 0;
+if (menuToggle && siteNav) {
+    menuToggle.addEventListener("click", () => {
+        const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+        menuToggle.querySelector(".sr-only").textContent = isExpanded
+            ? "Abrir menú de navegación"
+            : "Cerrar menú de navegación";
+        siteNav.classList.toggle("is-open", !isExpanded);
+    });
 
-  function MostrarFotos(i) {
-    if (i < 0){
-        index = fotos.length - 1;
-    }
-    else if (i >= fotos.length){
-        index = 0;
-
-    } else{
-
-        index = i;
-    } 
-
-    carroussel.style.transform = `translateX(-${index * 100}%)`;
-  }
-
-  izquierda.addEventListener('click', () => MostrarFotos(index - 1));
-
-  derecha.addEventListener('click', () => MostrarFotos(index + 1));
-
-  const botonSubir = document.querySelector('.boton-texto-arriba');
-
-  function actualizarVisibilidadBotonSubir() {
-    const haLlegadoAlFinal =
-      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-    botonSubir.classList.toggle('visible', haLlegadoAlFinal);
-  }
-
-  window.addEventListener('scroll', actualizarVisibilidadBotonSubir, { passive: true });
-  window.addEventListener('resize', actualizarVisibilidadBotonSubir);
-  actualizarVisibilidadBotonSubir();
-
-  // ventana modalglovo
-  function cerrarModal() {
-  const modal = document.getElementById('avisoModal');
-  modal.style.display = 'none';
-  ocultarFondoModalSiEsNecesario();
+    siteNav.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a")) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.querySelector(".sr-only").textContent = "Abrir menú de navegación";
+            siteNav.classList.remove("is-open");
+        }
+    });
 }
 
-// ventana modal uber eats
-  function cerrarUber() {
-  const modal = document.getElementById('avisoUber');
-  modal.style.display = 'none';
-  ocultarFondoModalSiEsNecesario();
+const backToTop = document.querySelector(".back-to-top");
+
+if (backToTop) {
+    const updateBackToTop = () => {
+        backToTop.classList.toggle("visible", window.scrollY > 500);
+    };
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
 }
 
-function ocultarFondoModalSiEsNecesario() {
-  const modales = document.querySelectorAll('#avisosModales .modal');
-  if ([...modales].every(modal => modal.style.display === 'none')) {
-    document.getElementById('avisosModales').style.display = 'none';
-  }
+const lightbox = document.querySelector(".lightbox");
+const lightboxImage = lightbox?.querySelector("img");
+const lightboxCaption = lightbox?.querySelector("p");
+const lightboxClose = lightbox?.querySelector(".lightbox-close");
+
+if (lightbox instanceof HTMLDialogElement && lightboxImage && lightboxCaption && lightboxClose) {
+    document.querySelectorAll("[data-lightbox]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            lightboxImage.src = link.href;
+            lightboxImage.alt = link.dataset.caption ?? "";
+            lightboxCaption.textContent = link.dataset.caption ?? "";
+            lightbox.showModal();
+        });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+            lightbox.close();
+        }
+    });
+    lightbox.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        lightbox.close();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && lightbox.open) {
+            lightbox.close();
+        }
+    });
+    lightbox.addEventListener("close", () => {
+        lightboxImage.removeAttribute("src");
+    });
 }
 
+const revealElements = document.querySelectorAll(".reveal");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+}
